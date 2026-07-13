@@ -1,0 +1,224 @@
+.pharos-mark {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+  --brand-beam-start: var(--brand-day-beam-start);
+  --brand-beam-end: var(--brand-day-beam-end);
+  --brand-lighthouse-main: var(--brand-lighthouse-dark);
+  --brand-lighthouse-stripe: var(--brand-lighthouse-light);
+}
+
+.pharos-mark[data-mode='night'] {
+  --brand-beam-start: var(--brand-night-beam-start);
+  --brand-beam-end: var(--brand-night-beam-end);
+  --brand-lighthouse-main: var(--brand-lighthouse-light);
+  --brand-lighthouse-stripe: var(--brand-lighthouse-dark);
+}
+
+[data-theme='dark'] .pharos-mark[data-mode='auto'] {
+  --brand-beam-start: var(--brand-night-beam-start);
+  --brand-beam-end: var(--brand-night-beam-end);
+  --brand-lighthouse-main: var(--brand-lighthouse-light);
+  --brand-lighthouse-stripe: var(--brand-lighthouse-dark);
+}
+
+.pharos-lighthouse-main {
+  fill: var(--brand-lighthouse-main);
+}
+
+.pharos-lighthouse-stripe {
+  fill: var(--brand-lighthouse-stripe);
+}
+
+.pharos-moon-detail {
+  fill: var(--brand-night-moon-detail);
+}
+
+.pharos-moon {
+  display: none;
+}
+
+.pharos-mark[data-mode='night'] .pharos-sun,
+[data-theme='dark'] .pharos-mark[data-mode='auto'] .pharos-sun {
+  display: none;
+}
+
+.pharos-mark[data-mode='night'] .pharos-moon,
+[data-theme='dark'] .pharos-mark[data-mode='auto'] .pharos-moon {
+  display: block;
+}
+
+.pharos-light-beam {
+  opacity: 0.58;
+  transform-origin: 250px 118px;
+}
+
+.pharos-mark-animated .pharos-celestial-body {
+  animation: pharos-celestial-intro 560ms ease-out both;
+}
+
+.pharos-mark-animated .pharos-lighthouse {
+  animation: pharos-lighthouse-intro 560ms 90ms ease-out both;
+}
+
+.pharos-mark-animated .pharos-light-beam {
+  animation:
+    pharos-beam-intro var(--brand-motion-intro) 180ms ease-out both,
+    pharos-beam-breathe var(--brand-motion-breathe) 900ms ease-in-out infinite;
+}
+
+.pharos-logo {
+  --pharos-mark-size: 92px;
+  display: inline-grid;
+  width: max-content;
+  max-width: 100%;
+  align-items: center;
+  color: var(--brand-logo-text, var(--foreground));
+}
+
+.pharos-logo-horizontal {
+  grid-template-columns: var(--pharos-mark-size) minmax(0, auto);
+  gap: 12px;
+}
+
+.pharos-logo-vertical {
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.pharos-logo-sm {
+  --pharos-mark-size: 56px;
+  gap: 8px;
+}
+
+.pharos-logo-compact {
+  --pharos-mark-size: 64px;
+}
+
+.pharos-logo-compact.pharos-logo-sm {
+  --pharos-mark-size: 56px;
+}
+
+.pharos-logo-md {
+  --pharos-mark-size: 92px;
+}
+
+.pharos-logo-lg {
+  --pharos-mark-size: clamp(132px, 18vw, 190px);
+}
+
+.pharos-logo > .pharos-mark {
+  width: var(--pharos-mark-size) !important;
+}
+
+.pharos-logo-copy,
+.pharos-wordmark,
+.pharos-tagline {
+  display: block;
+}
+
+.pharos-wordmark {
+  font-size: 30px;
+  font-weight: 760;
+  line-height: 1;
+}
+
+.pharos-logo-sm .pharos-wordmark {
+  font-size: 18px;
+}
+
+.pharos-logo-lg .pharos-wordmark {
+  font-size: clamp(38px, 6vw, 66px);
+}
+
+.pharos-tagline {
+  margin-top: 7px;
+  color: var(--brand-tagline);
+  font-size: 14px;
+  font-weight: 570;
+}
+
+.pharos-logo-lg .pharos-tagline {
+  font-size: 17px;
+}
+
+.pharos-logo-intro .pharos-logo-copy {
+  animation: pharos-copy-intro 700ms 180ms ease-out both;
+}
+
+[data-brand-intro='seen'] .pharos-session-logo .pharos-celestial-body,
+[data-brand-intro='seen'] .pharos-session-logo .pharos-lighthouse,
+[data-brand-intro='seen'] .pharos-session-logo .pharos-light-beam,
+[data-brand-intro='seen'] .pharos-session-logo .pharos-logo-copy {
+  animation: none;
+}
+
+@keyframes pharos-celestial-intro {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+    transform-origin: 260px 118px;
+  }
+}
+
+@keyframes pharos-lighthouse-intro {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+
+@keyframes pharos-beam-intro {
+  from {
+    opacity: 0;
+    transform: scaleX(0.88);
+  }
+  to {
+    opacity: 0.64;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pharos-beam-breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scaleX(0.98);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scaleX(1.02);
+  }
+}
+
+@keyframes pharos-copy-intro {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pharos-mark-animated .pharos-celestial-body,
+  .pharos-mark-animated .pharos-lighthouse,
+  .pharos-mark-animated .pharos-light-beam,
+  .pharos-logo-intro .pharos-logo-copy {
+    animation: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .pharos-logo-lg {
+    --pharos-mark-size: 90px;
+  }
+
+  .pharos-logo-lg .pharos-wordmark {
+    font-size: 34px;
+  }
+
+  .pharos-logo-lg .pharos-tagline {
+    font-size: 14px;
+  }
+}
