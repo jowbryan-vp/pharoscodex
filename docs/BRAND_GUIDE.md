@@ -2,6 +2,17 @@
 
 Este documento define a base visual oficial do Pharos. Alterações de geometria, cor ou comportamento devem ser avaliadas em `/dev/brand` antes de chegar ao produto.
 
+## Diagnóstico do polimento
+
+Os defeitos corrigidos na consolidação da marca tinham quatro causas combinadas:
+
+1. O mesmo enquadramento SVG era usado em contextos com proporções muito diferentes. Na sidebar, o `viewBox` largo era comprimido em uma coluna estreita e tornava o farol pequeno; em outros contêineres, o feixe ficava próximo demais do limite e podia parecer recortado.
+2. O gradiente do feixe dependia da caixa delimitadora do `path`. Isso produzia resultados inconsistentes entre as variantes. Os gradientes agora usam `gradientUnits="userSpaceOnUse"`, coordenadas alinhadas à lanterna e IDs exclusivos por instância.
+3. O wordmark herdava `--foreground` de superfícies nem sempre explícitas. Agora ele usa `--brand-wordmark` ou `--brand-logo-text`, definidos pelo contexto claro, escuro ou da sidebar.
+4. A amostra clara de `/dev/brand` herdava o tema ativo da aplicação. Em um sistema escuro, a homologação “diurna” aparecia sobre fundo escuro e não validava contraste claro. As superfícies do laboratório agora são independentes do tema selecionado.
+
+Nenhuma coordenada do farol, do sol ou da lua foi alterada. O astro continua atrás da lanterna, formando visualmente o círculo do P, e não existe uma letra P adicional.
+
 ## Essência
 
 O símbolo combina farol e astro para sugerir naturalmente a letra P. O farol é a haste; sol ou lua atrás da lanterna formam a parte circular. Não existe letra, contorno, sombra ou círculo adicional.
@@ -47,21 +58,26 @@ O tema é aplicado antes da hidratação para evitar flash da variante incorreta
 
 Use em sidebar, navbar e mobile. O feixe é curto, mas visível, e não ultrapassa o wordmark. Na sidebar aberta, use símbolo e “Pharos”; na recolhida, use somente o símbolo.
 
+O enquadramento compacto elimina espaço vazio sem cortar a base, o astro ou o feixe. O wordmark é um elemento separado do SVG: o feixe termina dentro da coluna do símbolo e nunca invade o texto.
+
 ### Full
 
 Use em onboarding, splash, landing e apresentações. O feixe pode ocupar a extensão completa do `viewBox`.
 
+O enquadramento full mantém uma margem visual após o gradiente e deve ser testado tanto na superfície clara quanto na escura.
+
 ## Tokens oficiais
 
-| Papel            | Token                  |
-| ---------------- | ---------------------- |
-| Sol              | `--brand-day-sun`      |
-| Feixe diurno     | `--brand-day-beam`     |
-| Lua              | `--brand-night-moon`   |
-| Feixe noturno    | `--brand-night-beam`   |
-| Farol            | `--brand-lighthouse`   |
-| Texto da sidebar | `--brand-sidebar-text` |
-| Tagline          | `--brand-tagline`      |
+| Papel               | Token                  |
+| ------------------- | ---------------------- |
+| Sol                 | `--brand-day-sun`      |
+| Feixe diurno        | `--brand-day-beam`     |
+| Lua                 | `--brand-night-moon`   |
+| Feixe noturno       | `--brand-night-beam`   |
+| Farol               | `--brand-lighthouse`   |
+| Texto da sidebar    | `--brand-sidebar-text` |
+| Wordmark contextual | `--brand-wordmark`     |
+| Tagline             | `--brand-tagline`      |
 
 Gradientes são derivados desses tokens. Componentes não devem introduzir cores literais.
 
@@ -133,3 +149,12 @@ O favicon contém farol, astro e feixe reduzido. Ele usa a mesma geometria e res
 Em desenvolvimento, `/dev/brand` reúne dia, noite, `compact`, `full`, sidebar, onboarding, ícone, favicon, orientações, animação e movimento reduzido. A rota não existe no build de produção.
 
 Antes de aprovar mudanças, revise 320, 375, 768, 1024 e 1440 px, confirme contraste, ausência de clipping, IDs SVG únicos e console sem erros.
+
+Checklist mínimo:
+
+- alterne o seletor entre `Claro`, `Escuro` e `Sistema` e confirme que a amostra “Tema atual” acompanha a aplicação;
+- confirme que os cartões “Full · superfície clara” e “Full · superfície escura” não mudam de fundo com o seletor;
+- em `/dashboard`, recolha e expanda a sidebar e verifique que o wordmark aparece apenas no estado aberto, sem sobrepor o botão;
+- em 320 e 375 px, confirme que a sidebar desktop desaparece e o logo compact permanece legível no header;
+- com redução de movimento ativa, confirme que o feixe continua visível, sem animação;
+- inspecione múltiplos SVGs e confirme que não há IDs de gradiente repetidos.
