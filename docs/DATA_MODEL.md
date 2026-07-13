@@ -1,6 +1,16 @@
 # Modelo de dados inicial
 
-Este documento é um rascunho normalizado. Nomes finais, índices e políticas serão definidos antes da primeira migração.
+## Schema implementado nesta fase
+
+A migration `20260713222829_auth_onboarding_accounts.sql` é a fonte versionada para:
+
+- `profiles`: 1:1 com `auth.users`, preferências BRL/pt-BR, fuso, modo financeiro e progresso do onboarding;
+- `financial_accounts`: titular, tipo, saldo inicial em `bigint`, flags de indicadores e arquivamento reversível;
+- `audit_events`: snapshots relevantes gerados por triggers e imutáveis para o frontend.
+
+Nesta fase, `initial_balance_cents` também representa o saldo atual porque não existem movimentações. Ele nunca é receita. `status = archived` exige `archived_at`, e contas arquivadas permanecem no histórico sem participar dos indicadores.
+
+As três entidades da seção implementada possuem nomes, índices e políticas definidos na migration. As demais entidades abaixo continuam como modelo futuro e ainda não existem no banco.
 
 ## Entidades
 

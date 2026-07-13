@@ -1,5 +1,11 @@
 # Regras financeiras
 
+## Regras executáveis desta fase
+
+Sem movimentações, `saldo atual = initial_balance_cents`. Caixa disponível e patrimônio somam somente contas `active` com a flag correspondente. Contas arquivadas contribuem com zero para os indicadores.
+
+As sugestões por tipo são editáveis: corrente, digital e dinheiro entram nos dois indicadores; poupança, reserva e investimento entram somente no patrimônio. Valor negativo só é válido quando `allow_negative_balance` estiver ativo. Formatação monetária ocorre por `Intl.NumberFormat`, fora das regras de soma.
+
 ## Escopo da primeira versão
 
 - O produto se chama Pharos; FinFlow identifica apenas o legado.

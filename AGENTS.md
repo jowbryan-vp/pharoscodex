@@ -1,5 +1,13 @@
 # Orientações para agentes
 
+## Autenticação e banco nesta fase
+
+- Não use `getSession()` como prova de identidade no servidor; use `getUser()` ou claims verificadas.
+- Redirecionamentos pós-login aceitam somente caminhos internos iniciados por `/`, nunca `//`.
+- Migrations são criadas pela Supabase CLI e mantidas em `supabase/migrations`.
+- Policies de proprietário usam `(select auth.uid())`, papel `authenticated`, índice em `user_id` e `WITH CHECK` em atualizações.
+- `audit_events` é append-only para o frontend; não conceda `INSERT`, `UPDATE` ou `DELETE`.
+
 ## Produto
 
 Pharos responde quanto dinheiro o usuário possui agora, o que ainda entra e sai, qual será o saldo projetado e qual é o cenário conservador. FinFlow é o sistema legado. A experiência deve ser simples, reversível, explicável e livre de dados fictícios.

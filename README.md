@@ -1,5 +1,23 @@
 # Pharos
 
+> Fase funcional atual: autenticação Supabase, onboarding persistente, contas financeiras e Dashboard real. Receitas, despesas, cartões e demais módulos continuam fora do escopo.
+
+## Configuração desta fase
+
+Copie `.env.example` para `.env.local`, configure um projeto Supabase e aplique as migrations. O stack local exige Docker:
+
+```bash
+npx supabase start
+npx supabase db reset
+npm run dev
+```
+
+Em projeto hospedado, revise o alvo antes de executar `npx supabase link --project-ref ...` e `npx supabase db push`. Sem variáveis Supabase, `/login` informa que o ambiente não está configurado; o produto não simula persistência.
+
+Documentos operacionais: [autenticação](docs/AUTHENTICATION.md), [onboarding](docs/ONBOARDING.md), [RLS](docs/RLS.md) e [ADR 0003](docs/decisions/0003-supabase-auth-persistence.md).
+
+Páginas e Server Actions privadas revalidam o usuário no servidor. RLS limita perfil, contas e auditoria ao titular. A aplicação não possui exclusão física de contas nem escrita frontend em `audit_events`.
+
 Pharos é um aplicativo individual de finanças pessoais orientado a fluxo de caixa real e projetado. FinFlow é apenas o nome do sistema legado. Esta branch contém a fundação técnica da nova aplicação; os módulos financeiros completos ainda não foram implementados.
 
 ## Estado atual
@@ -24,7 +42,7 @@ npm install
 npm run dev
 ```
 
-Acesse `http://localhost:3000`. A aplicação funciona no estado vazio sem variáveis de ambiente. Para iniciar a integração Supabase em uma fase futura, copie `.env.example` para `.env.local` e preencha apenas com valores do seu próprio projeto.
+Acesse `http://localhost:3000`. Sem variáveis de ambiente, a tela de login explica que a integração ainda não foi configurada. Para habilitar autenticação e persistência, copie `.env.example` para `.env.local` e preencha somente com valores do seu projeto.
 
 ## Validação
 
@@ -54,4 +72,4 @@ npm run validate
 
 ## Segurança
 
-Nunca adicione chaves reais ao repositório. Chaves secretas e `service_role` não podem ser expostas ao navegador. Toda tabela financeira pertence a um único titular e deverá usar RLS com política de propriedade antes de entrar em produção.
+Nunca adicione chaves reais ao repositório. Chaves secretas e `service_role` não podem ser expostas ao navegador. As tabelas implementadas possuem RLS com política de propriedade; novas tabelas devem seguir o mesmo requisito antes de entrar em produção.

@@ -1,5 +1,11 @@
 # Arquitetura do Pharos
 
+## Fase funcional implementada
+
+Supabase agora é o adaptador real de autenticação e persistência para perfil, contas e auditoria. O browser inicia Google OAuth ou magic link; `/auth/callback` troca o código PKCE por cookies. `src/proxy.ts` renova a sessão, enquanto layouts e Server Actions revalidam a identidade com `getUser()` e não dependem apenas do proxy.
+
+Server Components consultam repositórios em `src/infrastructure/supabase`; casos de uso recebem contratos e o domínio financeiro permanece sem imports de Next.js, React ou Supabase. PostgreSQL aplica propriedade, arquivamento e auditoria por migration/RLS. Sem credenciais válidas, a aplicação mostra configuração pendente em vez de fingir dados.
+
 ## Diagnóstico inicial
 
 O repositório remoto estava vazio: zero commits, branches, arquivos, dependências, deploys, testes ou código legado. FinFlow é somente a referência nominal ao sistema anterior. Não havia versão utilizável, segredos expostos ou material reaproveitável. O risco principal era iniciar sem limites de domínio e consolidar erros financeiros na interface.
@@ -8,15 +14,15 @@ O repositório remoto estava vazio: zero commits, branches, arquivos, dependênc
 
 Foi escolhido Next.js com App Router, React e TypeScript. Em comparação com uma SPA Vite, Next.js oferece uma base única para UI, rotas públicas, ações de servidor e autenticação Supabase baseada em cookies. Também possui deploy direto na Vercel sem configuração específica. A aplicação continua modular: o domínio não depende do framework e poderia ser reutilizado em outro cliente.
 
-Supabase será a plataforma de PostgreSQL e autenticação, mas esta fase cria somente adaptadores preguiçosos e configuração de ambiente. Nenhum projeto, schema remoto ou credencial foi criado. A persistência começa depois da validação do modelo e das políticas RLS.
+Supabase é a plataforma escolhida para PostgreSQL e autenticação. Esta fase cria clientes preguiçosos, repositórios, migration e políticas RLS. Nenhum projeto remoto ou credencial foi criado no repositório; a ativação exige configuração por ambiente.
 
 ## Camadas
 
 ```mermaid
 flowchart TD
-  UI["App Router e componentes"] --> APP["Casos de uso futuros"]
+  UI["App Router e componentes"] --> APP["Casos de uso"]
   APP --> DOMAIN["Domínio financeiro puro"]
-  APP --> PORTS["Contratos de persistência futuros"]
+  APP --> PORTS["Contratos de persistência"]
   INFRA["Supabase e serviços externos"] --> PORTS
   CONFIG["Configuração validada"] --> INFRA
 ```
@@ -39,7 +45,7 @@ docs/
 
 ## Dados e segurança
 
-- PostgreSQL é a fonte de verdade futura.
+- PostgreSQL é a fonte de verdade para perfil, contas e auditoria.
 - A v1 é individual: cada registro financeiro possui exatamente um `user_id`; pessoas relacionadas nunca recebem acesso.
 - Cada tabela de usuário terá RLS habilitada e políticas de propriedade para `authenticated`.
 - A única moeda ativa é BRL e valores monetários são centavos inteiros.
@@ -60,4 +66,4 @@ Erros de domínio usam `AppError` e códigos estáveis. O App Router possui um l
 
 ## Estado da fundação
 
-O Dashboard representa corretamente uma conta nova: nenhum valor, banco, gráfico ou categoria é inventado. O onboarding expõe a sequência prevista sem persistir formulários incompletos. Autenticação, banco e mutações pertencem à Fase 1.
+O Dashboard representa somente contas persistidas do titular: nenhum valor, banco, gráfico ou categoria é inventado. O onboarding salva cada avanço e pode ser retomado. Autenticação, banco e mutações desta fase estão implementados, sujeitos à configuração de um projeto Supabase real.
