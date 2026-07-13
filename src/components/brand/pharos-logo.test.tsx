@@ -18,6 +18,7 @@ describe('PharosLogo', () => {
     expect(markup).toContain('Pharos')
     expect(markup).toContain('role="img"')
     expect(markup).toContain('aria-label="Pharos"')
+    expect(markup).toContain('data-wordmark="true"')
   })
 
   it('can render the symbol alone for a collapsed sidebar', () => {
@@ -25,5 +26,6 @@ describe('PharosLogo', () => {
 
     expect(markup).toContain('pharos-mark')
     expect(markup).not.toContain('pharos-wordmark')
+    expect(markup).toContain('data-wordmark="false"')
   })
 })

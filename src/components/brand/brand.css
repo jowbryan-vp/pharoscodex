@@ -1,5 +1,6 @@
 .pharos-mark {
   display: block;
+  width: 100%;
   max-width: 100%;
   height: auto;
   overflow: visible;
@@ -69,17 +70,17 @@
 }
 
 .pharos-logo {
-  --pharos-mark-size: 92px;
+  --pharos-mark-size: 104px;
   display: inline-grid;
   width: max-content;
   max-width: 100%;
   align-items: center;
-  color: var(--brand-logo-text, var(--foreground));
+  color: var(--brand-logo-text, var(--brand-wordmark));
 }
 
 .pharos-logo-horizontal {
-  grid-template-columns: var(--pharos-mark-size) minmax(0, auto);
-  gap: 12px;
+  grid-template-columns: minmax(0, var(--pharos-mark-size)) minmax(0, auto);
+  gap: var(--brand-space-3);
 }
 
 .pharos-logo-vertical {
@@ -89,28 +90,40 @@
 }
 
 .pharos-logo-sm {
-  --pharos-mark-size: 56px;
-  gap: 8px;
+  --pharos-mark-size: 62px;
+  gap: var(--brand-space-2);
 }
 
 .pharos-logo-compact {
-  --pharos-mark-size: 64px;
+  --pharos-mark-size: 72px;
 }
 
 .pharos-logo-compact.pharos-logo-sm {
-  --pharos-mark-size: 56px;
+  --pharos-mark-size: 62px;
 }
 
 .pharos-logo-md {
-  --pharos-mark-size: 92px;
+  --pharos-mark-size: 104px;
 }
 
 .pharos-logo-lg {
-  --pharos-mark-size: clamp(132px, 18vw, 190px);
+  --pharos-mark-size: clamp(154px, 20vw, 220px);
 }
 
-.pharos-logo > .pharos-mark {
-  width: var(--pharos-mark-size) !important;
+.pharos-logo[data-wordmark='false'] {
+  grid-template-columns: minmax(0, var(--pharos-mark-size));
+}
+
+.pharos-logo-mark {
+  display: grid;
+  width: var(--pharos-mark-size);
+  min-width: 0;
+  overflow: visible;
+  place-items: center start;
+}
+
+.pharos-logo-mark > .pharos-mark {
+  width: 100% !important;
 }
 
 .pharos-logo-copy,
@@ -120,13 +133,15 @@
 }
 
 .pharos-wordmark {
-  font-size: 30px;
+  color: var(--brand-logo-text, var(--brand-wordmark));
+  font-size: var(--brand-font-title);
   font-weight: 760;
   line-height: 1;
+  text-wrap: nowrap;
 }
 
 .pharos-logo-sm .pharos-wordmark {
-  font-size: 18px;
+  font-size: 19px;
 }
 
 .pharos-logo-lg .pharos-wordmark {
@@ -136,7 +151,7 @@
 .pharos-tagline {
   margin-top: 7px;
   color: var(--brand-tagline);
-  font-size: 14px;
+  font-size: var(--brand-font-body);
   font-weight: 570;
 }
 
@@ -211,7 +226,7 @@
 
 @media (max-width: 420px) {
   .pharos-logo-lg {
-    --pharos-mark-size: 90px;
+    --pharos-mark-size: 112px;
   }
 
   .pharos-logo-lg .pharos-wordmark {

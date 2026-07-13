@@ -26,11 +26,15 @@ export function PharosLogo({
   return (
     <div
       className={`pharos-logo pharos-logo-${variant} pharos-logo-${orientation} pharos-logo-${size} ${animated ? 'pharos-logo-intro' : ''} ${className}`.trim()}
+      data-mode={mode ?? 'auto'}
       data-variant={variant}
+      data-wordmark={showWordmark ? 'true' : 'false'}
       role="img"
       aria-label={PRODUCT_NAME}
     >
-      <PharosMark mode={mode} variant={variant} size="100%" animated={animated} />
+      <span className="pharos-logo-mark" aria-hidden="true">
+        <PharosMark mode={mode} variant={variant} size="100%" animated={animated} />
+      </span>
       {showWordmark ? (
         <span className="pharos-logo-copy">
           <span className="pharos-wordmark">{PRODUCT_NAME}</span>
