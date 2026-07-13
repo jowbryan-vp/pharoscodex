@@ -7,11 +7,15 @@
   --border: #dfe4e1;
   --primary: #146b4f;
   --primary-hover: #0e5941;
+  --on-primary: #ffffff;
   --accent: #d97706;
   --focus: #1d75bd;
-  --sidebar: #17201d;
-  --sidebar-text: #e8eeeb;
-  --sidebar-muted: #a9b4af;
+  --sidebar: #12211c;
+  --sidebar-raised: #1a2d25;
+  --sidebar-text: #f5faf7;
+  --sidebar-muted: #b8c7c0;
+  --sidebar-active: rgba(255, 255, 255, 0.11);
+  --sidebar-hover: rgba(255, 255, 255, 0.075);
   --shadow: 0 12px 30px rgba(23, 32, 29, 0.07);
   --brand-day-sun: #f59e0b;
   --brand-day-beam: #ffd166;
@@ -19,6 +23,7 @@
   --brand-night-beam: #f8fafc;
   --brand-lighthouse: #111827;
   --brand-sidebar-text: var(--sidebar-text);
+  --brand-wordmark: #17201d;
   --brand-day-sun-start: color-mix(in srgb, var(--brand-day-sun) 62%, white);
   --brand-day-sun-end: var(--brand-day-sun);
   --brand-day-beam-start: color-mix(in srgb, var(--brand-day-beam) 48%, white);
@@ -32,6 +37,8 @@
   --brand-lighthouse-dark: var(--brand-lighthouse);
   --brand-tagline: #b45309;
   --brand-surface-day: #ffffff;
+  --brand-text-day: #17201d;
+  --brand-border-day: #d9e0dc;
   --brand-surface-night: #101613;
   --brand-text-night: #edf3f0;
   --brand-border-night: #34413b;
@@ -61,12 +68,15 @@
   --border: #34413b;
   --primary: #45a681;
   --primary-hover: #5ab793;
+  --on-primary: #07110d;
   --focus: #65aee8;
   --sidebar: #0b100e;
+  --sidebar-raised: #17211d;
   --sidebar-text: #edf3f0;
   --sidebar-muted: #a9b5af;
   --shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
   --brand-tagline: #f2bd51;
+  --brand-wordmark: #edf3f0;
 }
 
 * {
@@ -96,7 +106,8 @@ a {
 }
 
 button:focus-visible,
-a:focus-visible {
+a:focus-visible,
+select:focus-visible {
   outline: 3px solid color-mix(in srgb, var(--focus) 35%, transparent);
   outline-offset: 3px;
 }
@@ -112,7 +123,7 @@ a:focus-visible {
   display: flex;
   width: 248px;
   flex-direction: column;
-  padding: 24px 18px;
+  padding: 22px 18px;
   background: var(--sidebar);
   color: var(--sidebar-text);
   transition: width var(--brand-motion-fast) ease;
@@ -131,13 +142,19 @@ a:focus-visible {
   --brand-logo-text: var(--brand-sidebar-text);
 }
 
+.sidebar-header {
+  display: flex;
+  min-height: 62px;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--brand-space-2);
+}
+
 .sidebar-toggle {
-  position: absolute;
-  top: 24px;
-  right: 12px;
   display: grid;
   width: 36px;
   height: 36px;
+  flex: 0 0 36px;
   place-items: center;
   border: 0;
   border-radius: var(--brand-radius-md);
@@ -147,14 +164,14 @@ a:focus-visible {
 }
 
 .sidebar-toggle:hover {
-  background: rgba(255, 255, 255, 0.09);
+  background: var(--sidebar-hover);
   color: var(--brand-sidebar-text);
 }
 
 .sidebar-nav {
   display: grid;
   gap: 6px;
-  margin-top: 42px;
+  margin-top: 30px;
 }
 
 .theme-select {
@@ -172,12 +189,17 @@ a:focus-visible {
   padding: 0 30px 0 10px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 6px;
-  background: var(--sidebar);
+  background: var(--sidebar-raised);
   color: var(--sidebar-text);
 }
 
 .sidebar-theme {
-  display: contents;
+  display: block;
+  margin-top: auto;
+}
+
+.sidebar-theme .theme-select {
+  margin-top: 0;
 }
 
 .nav-link {
@@ -191,10 +213,18 @@ a:focus-visible {
   color: var(--sidebar-muted);
   font-size: 14px;
   font-weight: 600;
+  transition:
+    background-color var(--brand-motion-fast) ease,
+    color var(--brand-motion-fast) ease;
+}
+
+.nav-link:hover {
+  background: var(--sidebar-hover);
+  color: var(--sidebar-text);
 }
 
 .nav-link.active {
-  background: rgba(255, 255, 255, 0.09);
+  background: var(--sidebar-active);
   color: var(--sidebar-text);
 }
 
@@ -214,19 +244,22 @@ a:focus-visible {
   padding-inline: 10px;
 }
 
-.sidebar-is-collapsed .sidebar .pharos-logo-copy,
+.sidebar-is-collapsed .pharos-logo-compact.pharos-logo-sm {
+  --pharos-mark-size: 56px;
+}
+
 .sidebar-is-collapsed .sidebar .nav-label,
 .sidebar-is-collapsed .sidebar-theme {
   display: none;
 }
 
-.sidebar-is-collapsed .sidebar-toggle {
-  top: 78px;
-  right: 20px;
+.sidebar-is-collapsed .sidebar-header {
+  flex-direction: column;
+  gap: var(--brand-space-2);
 }
 
 .sidebar-is-collapsed .sidebar-nav {
-  margin-top: 72px;
+  margin-top: 26px;
 }
 
 .sidebar-is-collapsed .nav-link {
@@ -332,7 +365,7 @@ a:focus-visible {
 
 .primary-button {
   background: var(--primary);
-  color: white;
+  color: var(--on-primary);
 }
 
 .primary-button:hover {
@@ -402,10 +435,25 @@ a:focus-visible {
 
 .brand-preview {
   min-width: 0;
-  overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--surface);
+}
+
+.brand-preview-light {
+  border-color: var(--brand-border-day);
+  background: var(--brand-surface-day);
+  color: var(--brand-text-day);
+}
+
+.brand-preview-light .brand-preview-stage {
+  --brand-logo-text: var(--brand-text-day);
+  --brand-wordmark: var(--brand-text-day);
+  --brand-tagline: #9a4e08;
+}
+
+.brand-preview-light > h2 {
+  border-bottom-color: var(--brand-border-day);
 }
 
 .brand-preview > h2 {
@@ -434,6 +482,15 @@ a:focus-visible {
   --brand-tagline: #f2bd51;
 }
 
+.brand-preview-dark > h2 {
+  border-bottom-color: var(--brand-border-night);
+}
+
+.brand-preview-stage .pharos-logo,
+.brand-preview-stage .pharos-mark {
+  max-width: 100%;
+}
+
 .brand-preview-stack,
 .brand-size-row,
 .brand-icon-row {
@@ -445,6 +502,34 @@ a:focus-visible {
   gap: 28px;
 }
 
+.brand-mode-pair {
+  display: grid;
+  width: min(100%, 480px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid var(--brand-border-day);
+  border-radius: var(--brand-radius-lg);
+}
+
+.brand-mode-sample {
+  display: grid;
+  min-width: 0;
+  min-height: 148px;
+  padding: var(--brand-space-4);
+  place-items: center;
+}
+
+.brand-mode-sample-light {
+  background: var(--brand-surface-day);
+  --brand-logo-text: var(--brand-text-day);
+}
+
+.brand-mode-sample-dark {
+  background: var(--brand-surface-night);
+  --brand-logo-text: var(--brand-text-night);
+  --brand-tagline: #f2bd51;
+}
+
 .brand-sidebar-sample {
   display: flex;
   width: min(100%, 248px);
@@ -454,6 +539,10 @@ a:focus-visible {
   background: var(--sidebar);
   color: var(--brand-sidebar-text);
   --brand-logo-text: var(--brand-sidebar-text);
+}
+
+.brand-sidebar-sample .pharos-logo {
+  max-width: 100%;
 }
 
 .brand-sidebar-row {
@@ -580,12 +669,16 @@ a:focus-visible {
 
   .mobile-header {
     display: flex;
-    height: 64px;
+    min-height: 68px;
     align-items: center;
     justify-content: space-between;
     padding: 0 18px;
     border-bottom: 1px solid var(--border);
     background: var(--surface);
+  }
+
+  .mobile-header .pharos-logo {
+    --brand-logo-text: var(--foreground);
   }
 
   .mobile-header .theme-select {
@@ -602,7 +695,7 @@ a:focus-visible {
   }
 
   .main-content {
-    min-height: calc(100vh - 64px);
+    min-height: calc(100vh - 68px);
     margin-left: 0;
     padding: 30px 18px 48px;
   }
@@ -656,5 +749,29 @@ a:focus-visible {
 @media (max-width: 420px) {
   .brand-lab-header {
     flex-direction: column;
+  }
+
+  .mobile-header {
+    padding-inline: 14px;
+  }
+
+  .mobile-header .pharos-logo-compact.pharos-logo-sm {
+    --pharos-mark-size: 54px;
+  }
+
+  .mobile-header .pharos-logo-sm .pharos-wordmark {
+    font-size: 18px;
+  }
+
+  .brand-mode-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .main-content,
+  .nav-link {
+    transition: none;
   }
 }

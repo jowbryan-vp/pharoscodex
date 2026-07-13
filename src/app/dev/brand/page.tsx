@@ -20,10 +20,10 @@ export default function BrandDevelopmentPage() {
       </header>
 
       <div className="brand-lab-grid">
-        <PharosBrandPreview title="Marca diurna">
+        <PharosBrandPreview title="Full · superfície clara">
           <PharosLogo mode="day" variant="full" size="lg" showTagline />
         </PharosBrandPreview>
-        <PharosBrandPreview title="Marca noturna" tone="dark">
+        <PharosBrandPreview title="Full · superfície escura" tone="dark">
           <PharosLogo mode="night" variant="full" size="lg" showTagline />
         </PharosBrandPreview>
         <PharosBrandPreview title="Full horizontal e vertical">
@@ -32,11 +32,18 @@ export default function BrandDevelopmentPage() {
             <PharosLogo mode="day" variant="full" orientation="vertical" size="md" showTagline />
           </div>
         </PharosBrandPreview>
-        <PharosBrandPreview title="Compact em dia e noite">
-          <div className="brand-size-row">
-            <PharosLogo mode="day" variant="compact" size="sm" />
-            <PharosLogo mode="night" variant="compact" size="sm" />
+        <PharosBrandPreview title="Compact · claro e escuro">
+          <div className="brand-mode-pair">
+            <div className="brand-mode-sample brand-mode-sample-light">
+              <PharosLogo mode="day" variant="compact" size="sm" />
+            </div>
+            <div className="brand-mode-sample brand-mode-sample-dark">
+              <PharosLogo mode="night" variant="compact" size="sm" />
+            </div>
           </div>
+        </PharosBrandPreview>
+        <PharosBrandPreview title="Tema atual · automático">
+          <PharosLogo variant="compact" size="md" showTagline />
         </PharosBrandPreview>
         <PharosBrandPreview title="Feixe animado">
           <PharosMark mode="day" size="min(100%, 430px)" animated title="Pharos diurno animado" />
@@ -61,6 +68,13 @@ export default function BrandDevelopmentPage() {
             <div className="brand-sidebar-sample brand-sidebar-sample-collapsed">
               <PharosMark mode="night" variant="compact" size={56} />
             </div>
+          </div>
+        </PharosBrandPreview>
+        <PharosBrandPreview title="Escala responsiva">
+          <div className="brand-size-row">
+            <PharosLogo mode="day" variant="compact" size="sm" />
+            <PharosLogo mode="day" variant="compact" size="md" />
+            <PharosMark mode="day" variant="compact" size={48} title="Símbolo compacto" />
           </div>
         </PharosBrandPreview>
         <PharosBrandPreview title="Onboarding">

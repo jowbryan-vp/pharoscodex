@@ -5,7 +5,7 @@ interface PharosLightBeamProps {
 }
 
 const beamPaths = {
-  compact: 'M250 118 L500 82 L500 176 Z',
+  compact: 'M250 118 L470 88 L470 166 Z',
   full: 'M250 118 L690 56 L690 212 Z',
 } as const
 

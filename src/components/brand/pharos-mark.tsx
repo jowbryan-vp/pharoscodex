@@ -2,6 +2,12 @@ import { useId, type CSSProperties } from 'react'
 
 import { PharosLightBeam } from './pharos-light-beam'
 
+const markViewBoxes = {
+  compact: '138 18 362 372',
+  full: '120 18 600 372',
+  symbol: '138 18 244 372',
+} as const
+
 export interface PharosMarkProps {
   mode?: 'day' | 'night'
   variant?: 'compact' | 'full'
@@ -25,7 +31,7 @@ export function PharosMark({
   description = 'Farol do Pharos com astro ao fundo e feixe saindo da lanterna.',
   reducedMotion = false,
 }: PharosMarkProps) {
-  const instanceId = useId().replaceAll(':', '')
+  const instanceId = `pharos-${useId().replaceAll(/[^a-zA-Z0-9_-]/g, '')}`
   const sunId = `${instanceId}-sun`
   const moonId = `${instanceId}-moon`
   const beamId = `${instanceId}-beam`
@@ -46,9 +52,9 @@ export function PharosMark({
       data-animated={animated && !reducedMotion ? 'true' : 'false'}
       data-mode={mode ?? 'auto'}
       data-variant={variant}
-      viewBox={
-        showBeam ? (variant === 'compact' ? '120 20 400 380' : '0 0 720 420') : '120 20 260 380'
-      }
+      viewBox={showBeam ? markViewBoxes[variant] : markViewBoxes.symbol}
+      preserveAspectRatio="xMinYMid meet"
+      overflow="visible"
       style={style}
       role={title ? 'img' : undefined}
       aria-labelledby={title ? `${titleId} ${descriptionId}` : undefined}
@@ -59,15 +65,29 @@ export function PharosMark({
       {title ? <title id={titleId}>{title}</title> : null}
       {title ? <desc id={descriptionId}>{description}</desc> : null}
       <defs>
-        <linearGradient id={sunId} x1="0" y1="0" x2="1" y2="1">
+        <linearGradient
+          id={sunId}
+          x1="168"
+          y1="26"
+          x2="352"
+          y2="210"
+          gradientUnits="userSpaceOnUse"
+        >
           <stop offset="0" stopColor="var(--brand-day-sun-start)" />
           <stop offset="1" stopColor="var(--brand-day-sun-end)" />
         </linearGradient>
-        <radialGradient id={moonId} cx="38%" cy="32%" r="72%">
+        <radialGradient id={moonId} cx="238" cy="96" r="132" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="var(--brand-night-moon-start)" />
           <stop offset="1" stopColor="var(--brand-night-moon-end)" />
         </radialGradient>
-        <linearGradient id={beamId} x1="0" y1="0" x2="1" y2="0">
+        <linearGradient
+          id={beamId}
+          x1="250"
+          y1="118"
+          x2={variant === 'compact' ? '470' : '690'}
+          y2="118"
+          gradientUnits="userSpaceOnUse"
+        >
           <stop offset="0" stopColor="var(--brand-beam-start)" stopOpacity="0.78" />
           <stop offset="1" stopColor="var(--brand-beam-end)" stopOpacity="0" />
         </linearGradient>
