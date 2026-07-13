@@ -48,6 +48,7 @@ npm run validate
 - [Modelo de dados](docs/DATA_MODEL.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Identidade visual](docs/BRAND.md)
+- [Guia oficial de marca](docs/BRAND_GUIDE.md)
 - [Decisão de stack](docs/decisions/0001-nextjs-supabase.md)
 - [Decisão de períodos financeiros](docs/decisions/0002-financial-periods.md)
 

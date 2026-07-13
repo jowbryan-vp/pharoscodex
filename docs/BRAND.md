@@ -21,9 +21,13 @@ Tema claro usa sol e tema escuro usa lua. A marca em modo automático acompanha 
 
 A introdução completa dura menos de 900 ms. O feixe respira lentamente a partir da lanterna e nunca gira. `prefers-reduced-motion: reduce` remove todas as animações; componentes também aceitam redução explícita para testes e apresentações.
 
+## Variantes
+
+`compact` preserva o símbolo completo e usa um feixe curto, contido antes do final do wordmark. É a opção para sidebar, navbar e mobile. `full` usa o feixe longo e atende onboarding, splash, landing e apresentações. Ambas compartilham exatamente a mesma geometria de farol e astro.
+
 ## Favicon e PWA
 
-`src/app/icon.svg` é a versão simplificada sem feixe e responde ao esquema de cores. O manifesto usa SVGs escaláveis enquanto os PNGs finais não forem necessários.
+`src/app/icon.svg` é a versão simplificada com feixe reduzido e responde ao esquema de cores. O manifesto usa SVGs escaláveis enquanto os PNGs finais não forem necessários.
 
 Para uma distribuição que exija PNG, exporte a partir de `src/app/icon.svg` com Inkscape, sem redimensionar bitmaps:
 
@@ -40,3 +44,5 @@ Revise cada exportação em tamanho real antes de adicioná-la ao manifesto. Pre
 ## Revisão
 
 Em desenvolvimento, abra `/dev/brand`. A rota retorna 404 em produção. Revise claro, escuro, tamanhos, orientações, animação, movimento reduzido, sidebar e onboarding em 320, 375, 768, 1024 e 1440 px.
+
+As regras de uso e os tokens oficiais estão em `docs/BRAND_GUIDE.md`.

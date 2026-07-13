@@ -15,7 +15,7 @@ export default function OnboardingPage() {
   return (
     <div className="page-stack onboarding-page">
       <div className="onboarding-brand">
-        <PharosSessionLogo orientation="horizontal" showTagline size="lg" />
+        <PharosSessionLogo variant="full" orientation="horizontal" showTagline size="lg" />
       </div>
       <header className="page-header onboarding-header">
         <Link className="icon-button" href="/dashboard" aria-label="Voltar ao painel">

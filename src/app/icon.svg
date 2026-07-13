@@ -1,15 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="50 0 420 420">
   <style>
     .astro { fill: #F59E0B; }
+    .beam { fill: #FFD166; opacity: .58; }
     .main { fill: #111827; }
     .stripe { fill: #F8FAFC; }
     @media (prefers-color-scheme: dark) {
       .astro { fill: #E2E8F0; }
+      .beam { fill: #F8FAFC; }
       .main { fill: #F8FAFC; }
       .stripe { fill: #111827; }
     }
   </style>
   <circle class="astro" cx="260" cy="118" r="92"/>
+  <path class="beam" d="M250 118 L450 88 L450 168 Z"/>
   <g>
     <path class="main" d="M168 338 L226 136 L294 136 L342 338 Z"/>
     <path class="stripe" d="M190 302 L320 258 L328 290 L182 337 Z"/>

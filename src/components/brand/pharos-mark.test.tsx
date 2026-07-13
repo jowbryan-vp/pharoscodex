@@ -17,9 +17,17 @@ describe('PharosMark', () => {
     expect(markup).toContain('pharos-moon-detail')
   })
 
+  it.each(['compact', 'full'] as const)('renders the beam in the %s variant', (variant) => {
+    const markup = renderToStaticMarkup(<PharosMark variant={variant} />)
+
+    expect(markup).toContain(`data-variant="${variant}"`)
+    expect(markup).toContain('data-part="lightBeam"')
+    expect(markup).toContain('M250 118')
+  })
+
   it('omits the beam when it is disabled', () => {
     const markup = renderToStaticMarkup(<PharosMark showBeam={false} />)
-    expect(markup).not.toContain('data-part="light-beam"')
+    expect(markup).not.toContain('data-part="lightBeam"')
   })
 
   it('adds an accessible title only when provided', () => {

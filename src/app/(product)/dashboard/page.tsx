@@ -15,7 +15,7 @@ export default function DashboardPage() {
 
       <section className="empty-state" aria-labelledby="empty-title">
         <span className="empty-brand" aria-hidden="true">
-          <PharosMark size={118} animated showBeam={false} />
+          <PharosMark variant="compact" size={118} animated />
         </span>
         <div className="empty-copy">
           <h2 id="empty-title">Comece pela sua primeira conta</h2>

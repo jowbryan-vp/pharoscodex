@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation'
+import Image from 'next/image'
 
 import { PharosBrandPreview } from '@/components/brand/pharos-brand-preview'
 import { PharosLogo } from '@/components/brand/pharos-logo'
@@ -20,22 +21,21 @@ export default function BrandDevelopmentPage() {
 
       <div className="brand-lab-grid">
         <PharosBrandPreview title="Marca diurna">
-          <PharosLogo mode="day" size="lg" showTagline />
+          <PharosLogo mode="day" variant="full" size="lg" showTagline />
         </PharosBrandPreview>
         <PharosBrandPreview title="Marca noturna" tone="dark">
-          <PharosLogo mode="night" size="lg" showTagline />
+          <PharosLogo mode="night" variant="full" size="lg" showTagline />
         </PharosBrandPreview>
-        <PharosBrandPreview title="Horizontal e vertical">
+        <PharosBrandPreview title="Full horizontal e vertical">
           <div className="brand-preview-stack">
-            <PharosLogo mode="day" size="md" />
-            <PharosLogo mode="day" orientation="vertical" size="md" showTagline />
+            <PharosLogo mode="day" variant="full" size="md" />
+            <PharosLogo mode="day" variant="full" orientation="vertical" size="md" showTagline />
           </div>
         </PharosBrandPreview>
-        <PharosBrandPreview title="Tamanhos">
+        <PharosBrandPreview title="Compact em dia e noite">
           <div className="brand-size-row">
-            <PharosLogo size="sm" />
-            <PharosLogo size="md" />
-            <PharosLogo size="lg" />
+            <PharosLogo mode="day" variant="compact" size="sm" />
+            <PharosLogo mode="night" variant="compact" size="sm" />
           </div>
         </PharosBrandPreview>
         <PharosBrandPreview title="Feixe animado">
@@ -53,19 +53,31 @@ export default function BrandDevelopmentPage() {
             />
           </div>
         </PharosBrandPreview>
-        <PharosBrandPreview title="Sidebar compacta" tone="dark">
-          <div className="brand-sidebar-sample">
-            <PharosLogo mode="night" size="sm" />
+        <PharosBrandPreview title="Sidebar aberta e recolhida" tone="dark">
+          <div className="brand-sidebar-row">
+            <div className="brand-sidebar-sample">
+              <PharosLogo mode="night" variant="compact" size="sm" />
+            </div>
+            <div className="brand-sidebar-sample brand-sidebar-sample-collapsed">
+              <PharosMark mode="night" variant="compact" size={56} />
+            </div>
           </div>
         </PharosBrandPreview>
         <PharosBrandPreview title="Onboarding">
-          <PharosLogo mode="day" orientation="vertical" size="lg" showTagline animated />
+          <PharosLogo
+            mode="day"
+            variant="full"
+            orientation="vertical"
+            size="lg"
+            showTagline
+            animated
+          />
         </PharosBrandPreview>
-        <PharosBrandPreview title="Ícone reduzido">
+        <PharosBrandPreview title="Ícone e favicon">
           <div className="brand-icon-row">
-            <PharosMark mode="day" size={48} showBeam={false} title="Ícone Pharos diurno" />
-            <PharosMark mode="night" size={48} showBeam={false} title="Ícone Pharos noturno" />
-            <PharosMark size={32} showBeam={false} title="Ícone Pharos conforme o tema" />
+            <PharosMark mode="day" variant="compact" size={64} title="Ícone Pharos diurno" />
+            <PharosMark mode="night" variant="compact" size={64} title="Ícone Pharos noturno" />
+            <Image src="/icon.svg" width={48} height={48} alt="Favicon do Pharos" />
           </div>
         </PharosBrandPreview>
       </div>

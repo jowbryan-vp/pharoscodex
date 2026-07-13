@@ -1,34 +1,56 @@
-import { LayoutDashboard } from 'lucide-react'
+'use client'
+
+import { LayoutDashboard, PanelLeftClose, PanelLeftOpen } from 'lucide-react'
 import Link from 'next/link'
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 
 import { PharosLogo } from '@/components/brand/pharos-logo'
 import { ThemeSelect } from '@/components/theme/theme-select'
 
 interface AppShellProps {
   children: ReactNode
+  defaultCollapsed?: boolean
 }
 
-export function AppShell({ children }: AppShellProps) {
+export function AppShell({ children, defaultCollapsed = false }: AppShellProps) {
+  const [collapsed, setCollapsed] = useState(defaultCollapsed)
+
   return (
-    <div className="app-shell">
-      <aside className="sidebar">
+    <div className={`app-shell ${collapsed ? 'sidebar-is-collapsed' : ''}`}>
+      <aside className="sidebar" data-collapsed={collapsed ? 'true' : 'false'}>
         <Link className="brand" href="/dashboard" aria-label="Pharos, início">
-          <PharosLogo size="sm" />
+          <PharosLogo variant="compact" size="sm" showWordmark={!collapsed} />
         </Link>
 
+        <button
+          className="sidebar-toggle"
+          type="button"
+          onClick={() => setCollapsed((current) => !current)}
+          aria-label={collapsed ? 'Expandir sidebar' : 'Recolher sidebar'}
+          aria-expanded={!collapsed}
+          title={collapsed ? 'Expandir sidebar' : 'Recolher sidebar'}
+        >
+          {collapsed ? (
+            <PanelLeftOpen size={18} aria-hidden="true" />
+          ) : (
+            <PanelLeftClose size={18} aria-hidden="true" />
+          )}
+        </button>
+
         <nav className="sidebar-nav" aria-label="Navegação principal">
-          <Link className="nav-link" href="/dashboard">
+          <Link className="nav-link" href="/dashboard" aria-label="Visão geral" title="Visão geral">
             <LayoutDashboard size={18} aria-hidden="true" />
-            Visão geral
+            <span className="nav-label">Visão geral</span>
           </Link>
         </nav>
-        <ThemeSelect />
+        <div className="sidebar-theme">
+          <ThemeSelect />
+        </div>
       </aside>
 
       <header className="mobile-header">
         <Link className="brand" href="/dashboard" aria-label="Pharos, início">
-          <PharosLogo size="sm" />
+          <PharosLogo variant="compact" size="sm" />
         </Link>
         <ThemeSelect />
       </header>

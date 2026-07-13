@@ -4,21 +4,25 @@ import { PharosLightBeam } from './pharos-light-beam'
 
 export interface PharosMarkProps {
   mode?: 'day' | 'night'
+  variant?: 'compact' | 'full'
   size?: number | string
   animated?: boolean
   showBeam?: boolean
   className?: string
   title?: string
+  description?: string
   reducedMotion?: boolean
 }
 
 export function PharosMark({
   mode,
+  variant = 'full',
   size = 96,
   animated = false,
   showBeam = true,
   className = '',
   title,
+  description = 'Farol do Pharos com astro ao fundo e feixe saindo da lanterna.',
   reducedMotion = false,
 }: PharosMarkProps) {
   const instanceId = useId().replaceAll(':', '')
@@ -41,7 +45,10 @@ export function PharosMark({
       className={classes}
       data-animated={animated && !reducedMotion ? 'true' : 'false'}
       data-mode={mode ?? 'auto'}
-      viewBox={showBeam ? '0 0 720 420' : '120 20 260 380'}
+      data-variant={variant}
+      viewBox={
+        showBeam ? (variant === 'compact' ? '120 20 400 380' : '0 0 720 420') : '120 20 260 380'
+      }
       style={style}
       role={title ? 'img' : undefined}
       aria-labelledby={title ? `${titleId} ${descriptionId}` : undefined}
@@ -50,11 +57,7 @@ export function PharosMark({
       xmlns="http://www.w3.org/2000/svg"
     >
       {title ? <title id={titleId}>{title}</title> : null}
-      {title ? (
-        <desc id={descriptionId}>
-          Farol do Pharos com astro ao fundo e feixe saindo da lanterna.
-        </desc>
-      ) : null}
+      {title ? <desc id={descriptionId}>{description}</desc> : null}
       <defs>
         <linearGradient id={sunId} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="var(--brand-day-sun-start)" />
@@ -71,8 +74,8 @@ export function PharosMark({
       </defs>
 
       <g
-        id={`${instanceId}-celestial-body`}
-        data-part="celestial-body"
+        id={`${instanceId}-celestialBody`}
+        data-part="celestialBody"
         className="pharos-celestial-body"
       >
         <circle className="pharos-sun" cx="260" cy="118" r="92" fill={`url(#${sunId})`} />
@@ -85,7 +88,11 @@ export function PharosMark({
       </g>
 
       {showBeam ? (
-        <PharosLightBeam gradientId={beamId} groupId={`${instanceId}-light-beam`} />
+        <PharosLightBeam
+          gradientId={beamId}
+          groupId={`${instanceId}-lightBeam`}
+          variant={variant}
+        />
       ) : null}
 
       <g id={`${instanceId}-lighthouse`} data-part="lighthouse" className="pharos-lighthouse">

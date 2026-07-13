@@ -13,18 +13,43 @@
   --sidebar-text: #e8eeeb;
   --sidebar-muted: #a9b4af;
   --shadow: 0 12px 30px rgba(23, 32, 29, 0.07);
-  --brand-day-sun-start: #ffd85a;
-  --brand-day-sun-end: #f59e0b;
-  --brand-day-beam-start: #ffe9a6;
-  --brand-day-beam-end: #ffd166;
-  --brand-night-moon-start: #ffffff;
-  --brand-night-moon-end: #cbd5e1;
+  --brand-day-sun: #f59e0b;
+  --brand-day-beam: #ffd166;
+  --brand-night-moon: #e2e8f0;
+  --brand-night-beam: #f8fafc;
+  --brand-lighthouse: #111827;
+  --brand-sidebar-text: var(--sidebar-text);
+  --brand-day-sun-start: color-mix(in srgb, var(--brand-day-sun) 62%, white);
+  --brand-day-sun-end: var(--brand-day-sun);
+  --brand-day-beam-start: color-mix(in srgb, var(--brand-day-beam) 48%, white);
+  --brand-day-beam-end: var(--brand-day-beam);
+  --brand-night-moon-start: color-mix(in srgb, var(--brand-night-moon) 42%, white);
+  --brand-night-moon-end: var(--brand-night-moon);
   --brand-night-moon-detail: #94a3b8;
-  --brand-night-beam-start: #f8fafc;
-  --brand-night-beam-end: #cbd5e1;
+  --brand-night-beam-start: var(--brand-night-beam);
+  --brand-night-beam-end: color-mix(in srgb, var(--brand-night-beam) 68%, #cbd5e1);
   --brand-lighthouse-light: #f8fafc;
-  --brand-lighthouse-dark: #111827;
+  --brand-lighthouse-dark: var(--brand-lighthouse);
   --brand-tagline: #b45309;
+  --brand-surface-day: #ffffff;
+  --brand-surface-night: #101613;
+  --brand-text-night: #edf3f0;
+  --brand-border-night: #34413b;
+  --brand-font-display: 40px;
+  --brand-font-title: 30px;
+  --brand-font-body: 14px;
+  --brand-space-1: 4px;
+  --brand-space-2: 8px;
+  --brand-space-3: 12px;
+  --brand-space-4: 18px;
+  --brand-space-5: 28px;
+  --brand-radius-sm: 4px;
+  --brand-radius-md: 6px;
+  --brand-radius-lg: 8px;
+  --brand-shadow-soft: 0 12px 30px rgba(23, 32, 29, 0.07);
+  --brand-motion-fast: 180ms;
+  --brand-motion-intro: 700ms;
+  --brand-motion-breathe: 4.8s;
 }
 
 [data-theme='dark'] {
@@ -90,6 +115,7 @@ a:focus-visible {
   padding: 24px 18px;
   background: var(--sidebar);
   color: var(--sidebar-text);
+  transition: width var(--brand-motion-fast) ease;
 }
 
 .brand {
@@ -99,6 +125,30 @@ a:focus-visible {
   gap: 10px;
   font-size: 18px;
   font-weight: 700;
+}
+
+.sidebar .pharos-logo {
+  --brand-logo-text: var(--brand-sidebar-text);
+}
+
+.sidebar-toggle {
+  position: absolute;
+  top: 24px;
+  right: 12px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 0;
+  border-radius: var(--brand-radius-md);
+  background: transparent;
+  color: var(--sidebar-muted);
+  cursor: pointer;
+}
+
+.sidebar-toggle:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--brand-sidebar-text);
 }
 
 .sidebar-nav {
@@ -124,6 +174,10 @@ a:focus-visible {
   border-radius: 6px;
   background: var(--sidebar);
   color: var(--sidebar-text);
+}
+
+.sidebar-theme {
+  display: contents;
 }
 
 .nav-link {
@@ -152,6 +206,36 @@ a:focus-visible {
   min-height: 100vh;
   margin-left: 248px;
   padding: 52px clamp(28px, 5vw, 72px);
+  transition: margin-left var(--brand-motion-fast) ease;
+}
+
+.sidebar-is-collapsed .sidebar {
+  width: 76px;
+  padding-inline: 10px;
+}
+
+.sidebar-is-collapsed .sidebar .pharos-logo-copy,
+.sidebar-is-collapsed .sidebar .nav-label,
+.sidebar-is-collapsed .sidebar-theme {
+  display: none;
+}
+
+.sidebar-is-collapsed .sidebar-toggle {
+  top: 78px;
+  right: 20px;
+}
+
+.sidebar-is-collapsed .sidebar-nav {
+  margin-top: 72px;
+}
+
+.sidebar-is-collapsed .nav-link {
+  justify-content: center;
+  padding-inline: 0;
+}
+
+.sidebar-is-collapsed .main-content {
+  margin-left: 76px;
 }
 
 .page-stack {
@@ -339,13 +423,14 @@ a:focus-visible {
 }
 
 .brand-preview-dark {
-  border-color: #34413b;
-  background: #101613;
-  color: #edf3f0;
+  border-color: var(--brand-border-night);
+  background: var(--brand-surface-night);
+  color: var(--brand-text-night);
 }
 
 .brand-preview-dark .brand-preview-stage {
-  --foreground: #edf3f0;
+  --foreground: var(--brand-text-night);
+  --brand-logo-text: var(--brand-text-night);
   --brand-tagline: #f2bd51;
 }
 
@@ -366,8 +451,23 @@ a:focus-visible {
   min-height: 180px;
   align-items: flex-start;
   padding: 24px 18px;
-  background: #17201d;
-  color: #edf3f0;
+  background: var(--sidebar);
+  color: var(--brand-sidebar-text);
+  --brand-logo-text: var(--brand-sidebar-text);
+}
+
+.brand-sidebar-row {
+  display: flex;
+  width: 100%;
+  align-items: stretch;
+  justify-content: center;
+  gap: var(--brand-space-3);
+}
+
+.brand-sidebar-sample-collapsed {
+  width: 76px;
+  justify-content: center;
+  padding-inline: 10px;
 }
 
 .onboarding-grid {
@@ -507,6 +607,10 @@ a:focus-visible {
     padding: 30px 18px 48px;
   }
 
+  .sidebar-is-collapsed .main-content {
+    margin-left: 0;
+  }
+
   .page-header {
     min-height: auto;
     margin-bottom: 24px;
@@ -550,10 +654,6 @@ a:focus-visible {
 }
 
 @media (max-width: 420px) {
-  .mobile-header .pharos-wordmark {
-    display: none;
-  }
-
   .brand-lab-header {
     flex-direction: column;
   }
