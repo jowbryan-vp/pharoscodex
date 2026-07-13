@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import type { ReactNode } from 'react'
 
+import { PRODUCT_DESCRIPTION, PRODUCT_NAME } from '@/config/product'
+
 import './globals.css'
 
 const geistSans = Geist({
@@ -15,8 +17,8 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'FinFlow',
-  description: 'Finanças pessoais com fluxo de caixa real e projetado.',
+  title: PRODUCT_NAME,
+  description: PRODUCT_DESCRIPTION,
 }
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {

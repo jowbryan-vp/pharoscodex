@@ -5,7 +5,7 @@
 
 ## Contexto
 
-O repositório estava vazio e o produto exige interface responsiva, autenticação, PostgreSQL, operações de servidor e deploy web. Cálculos financeiros precisam permanecer testáveis sem UI ou banco.
+O repositório estava vazio e o Pharos exige interface responsiva, autenticação, PostgreSQL, operações de servidor e deploy web. Cálculos financeiros precisam permanecer testáveis sem UI ou banco. FinFlow é apenas o nome do sistema legado.
 
 ## Decisão
 

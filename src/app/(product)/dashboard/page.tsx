@@ -17,7 +17,7 @@ export default function DashboardPage() {
         </span>
         <div className="empty-copy">
           <h2 id="empty-title">Comece pela sua primeira conta</h2>
-          <p>Cadastre onde seu dinheiro está hoje para iniciar o FinFlow.</p>
+          <p>Cadastre onde seu dinheiro está hoje para iniciar o Pharos.</p>
         </div>
         <Link className="primary-button" href="/onboarding">
           <Plus size={17} aria-hidden="true" />

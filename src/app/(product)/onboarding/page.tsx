@@ -18,7 +18,7 @@ export default function OnboardingPage() {
         </Link>
         <div>
           <p className="eyebrow">Configuração inicial</p>
-          <h1>Prepare seu FinFlow</h1>
+          <h1>Prepare seu Pharos</h1>
         </div>
       </header>
 

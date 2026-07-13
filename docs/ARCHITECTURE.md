@@ -1,8 +1,8 @@
-# Arquitetura da FinFlow v2
+# Arquitetura do Pharos
 
 ## Diagnóstico inicial
 
-O repositório remoto estava vazio: zero commits, branches, arquivos, dependências, deploys, testes ou código legado. Não havia versão utilizável, segredos expostos ou material reaproveitável. O risco principal era iniciar sem limites de domínio e consolidar erros financeiros na interface.
+O repositório remoto estava vazio: zero commits, branches, arquivos, dependências, deploys, testes ou código legado. FinFlow é somente a referência nominal ao sistema anterior. Não havia versão utilizável, segredos expostos ou material reaproveitável. O risco principal era iniciar sem limites de domínio e consolidar erros financeiros na interface.
 
 ## Escolha técnica
 
@@ -40,11 +40,19 @@ docs/
 ## Dados e segurança
 
 - PostgreSQL é a fonte de verdade futura.
-- Cada tabela de usuário terá `user_id`, RLS habilitada e políticas de propriedade para `authenticated`.
+- A v1 é individual: cada registro financeiro possui exatamente um `user_id`; pessoas relacionadas nunca recebem acesso.
+- Cada tabela de usuário terá RLS habilitada e políticas de propriedade para `authenticated`.
+- A única moeda ativa é BRL e valores monetários são centavos inteiros.
 - Autorização nunca usará `user_metadata` editável pelo usuário.
 - A chave publicável pode existir no cliente; `service_role` e chaves secretas ficam somente no servidor e não são necessárias nesta fase.
 - Clientes externos são criados dentro de funções para não quebrar build ou renderização estática sem ambiente.
 - Eventos financeiros relevantes geram `AuditEvent`; registros usados recebem `archived_at` ou status equivalente.
+
+## Períodos financeiros
+
+`UserProfile.financial_period_mode` aceita `income_cycle` e `calendar_month`. A preferência organiza filtros, relatórios e períodos futuros, mas não altera movimentações existentes. No modo de ciclo, uma liquidação efetiva e única da receita-gatilho encerra o ciclo aberto e cria o seguinte de forma atômica e idempotente. No mês-calendário, nenhuma receita abre período.
+
+Os intervalos de ciclo são semifechados: `actual_start_date` é inclusivo e `end_date` é exclusivo. Assim, o ciclo anterior pode terminar na mesma data em que o seguinte começa sem sobreposição lógica. A decisão completa está na ADR 0002.
 
 ## Tratamento de erros
 

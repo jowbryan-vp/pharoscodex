@@ -1,5 +1,13 @@
 # Regras financeiras
 
+## Escopo da primeira versão
+
+- O produto se chama Pharos; FinFlow identifica apenas o legado.
+- Cada dado financeiro pertence a um único titular.
+- A moeda é exclusivamente BRL e todo valor é armazenado em centavos inteiros.
+- Formatação usa locale `pt-BR`; regras de domínio não contêm o símbolo `R$`.
+- Não existem conversão cambial, contas compartilhadas ou permissões colaborativas.
+
 ## Conceitos de saldo
 
 - **Caixa disponível:** soma das contas marcadas para uso imediato.
@@ -39,6 +47,29 @@ Status derivados, como atrasado ou parcialmente pago, deverão preferencialmente
 - `settled_at`: pagamento ou recebimento.
 
 Uma única coluna `date` não substitui esses conceitos.
+
+## Períodos financeiros
+
+- `calendar_month` acompanha o primeiro e o último dia do mês sem receita-gatilho.
+- `income_cycle` usa uma receita recorrente escolhida pelo usuário.
+- A política padrão é `cycleStartPolicy = "on_received"`.
+- Receita prevista aparece na projeção, mas não inicia ciclo nem altera caixa.
+- A liquidação recebida aumenta a conta, fecha o ciclo aberto, inicia o seguinte e gera auditoria.
+- `trigger_settlement_id` é único e impede ciclos duplicados pelo mesmo recebimento.
+- Alterar o modo modifica agrupamentos, filtros, relatórios e períodos futuros, nunca movimentações existentes.
+- Cancelar ou desmarcar um recebimento que iniciou ciclo exige correção explícita; rollback silencioso é proibido.
+- O saldo das contas permanece contínuo mesmo quando o ciclo atravessa meses civis.
+
+## Parcelamentos
+
+- Compra no cartão pertence à fatura determinada pelo ciclo do cartão.
+- Despesa parcelada fora do cartão pertence ao vencimento configurado de cada parcela.
+- Receita parcelada pertence à data prevista de cada recebimento.
+- Data da compra, competência, vencimento e liquidação efetiva permanecem separadas.
+
+## Auditoria
+
+Devem gerar `AuditEvent`: início e encerramento de ciclo, criação e edição de receita-gatilho, recebimento, pagamento, transferência, ajuste de saldo, alteração de recorrência ou parcelas, pagamento de fatura, arquivamento e cancelamento.
 
 ## Arquivamento
 

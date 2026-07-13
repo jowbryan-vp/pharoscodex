@@ -2,7 +2,7 @@
 
 ## Produto
 
-FinFlow responde quanto dinheiro o usuário possui agora, o que ainda entra e sai, qual será o saldo projetado e qual é o cenário conservador. A experiência deve ser simples, reversível, explicável e livre de dados fictícios.
+Pharos responde quanto dinheiro o usuário possui agora, o que ainda entra e sai, qual será o saldo projetado e qual é o cenário conservador. FinFlow é o sistema legado. A experiência deve ser simples, reversível, explicável e livre de dados fictícios.
 
 ## Regras obrigatórias
 
@@ -16,6 +16,12 @@ FinFlow responde quanto dinheiro o usuário possui agora, o que ainda entra e sa
 - Liquidações parciais são registros próprios e não sobrescrevem o previsto.
 - Entidades utilizadas são arquivadas, nunca apagadas fisicamente.
 - Nada é cadastrado automaticamente para um usuário.
+- A primeira versão é individual, exclusiva para BRL e sem conversão cambial.
+- O modo de período é `income_cycle` ou `calendar_month` e pode ser alterado sem reescrever movimentações.
+- No ciclo por recebimento, somente a liquidação da receita-gatilho inicia o ciclo; a data prevista nunca inicia.
+- A mesma liquidação-gatilho não pode criar ciclos duplicados.
+- Cancelar ou desmarcar uma receita que abriu ciclo exige operação explícita e auditável.
+- Símbolos monetários são formatados por locale fora das regras de domínio.
 
 ## Estrutura
 
@@ -35,6 +41,7 @@ FinFlow responde quanto dinheiro o usuário possui agora, o que ainda entra e sa
 - Use Server Components por padrão; adicione `use client` apenas onde houver interação.
 - Não inicialize SDKs ou clientes de banco no escopo do módulo.
 - Estados financeiros usam uniões explícitas, nunca booleanos genéricos como `paid`.
+- Intervalos de ciclo são semifechados: início inclusivo e `end_date` exclusivo.
 - Valide dados nas fronteiras com Zod.
 - Mantenha acessibilidade por HTML semântico, foco visível e rótulos claros.
 
@@ -47,6 +54,8 @@ FinFlow responde quanto dinheiro o usuário possui agora, o que ainda entra e sa
 - Soma da fatura com suas compras como despesas duplicadas.
 - Uso de `service_role` em código público.
 - Tabelas públicas sem RLS e política de propriedade.
+- Contas compartilhadas, múltiplos titulares, moedas ativas ou conversão cambial na v1.
+- Rollback silencioso de recebimento que tenha iniciado um ciclo.
 - Merge ou deploy automático sem revisão.
 
 ## Validação
