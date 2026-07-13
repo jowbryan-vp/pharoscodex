@@ -1,5 +1,7 @@
-import { Landmark, Plus } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import Link from 'next/link'
+
+import { PharosMark } from '@/components/brand/pharos-mark'
 
 export default function DashboardPage() {
   return (
@@ -12,8 +14,8 @@ export default function DashboardPage() {
       </header>
 
       <section className="empty-state" aria-labelledby="empty-title">
-        <span className="empty-icon" aria-hidden="true">
-          <Landmark size={25} />
+        <span className="empty-brand" aria-hidden="true">
+          <PharosMark size={118} animated showBeam={false} />
         </span>
         <div className="empty-copy">
           <h2 id="empty-title">Comece pela sua primeira conta</h2>

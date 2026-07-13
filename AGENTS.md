@@ -27,6 +27,7 @@ Pharos responde quanto dinheiro o usuário possui agora, o que ainda entra e sai
 
 - `src/app`: rotas e composição da interface.
 - `src/components`: componentes de apresentação e layout.
+- `src/components/brand`: marca aprovada; preserve a geometria dos SVGs de referência.
 - `src/domain`: regras, tipos e schemas independentes de framework.
 - `src/infrastructure`: adaptadores externos, incluindo Supabase.
 - `src/config`: validação de configuração.
@@ -40,6 +41,8 @@ Pharos responde quanto dinheiro o usuário possui agora, o que ainda entra e sai
 - Dependências externas entram por adaptadores na infraestrutura.
 - Use Server Components por padrão; adicione `use client` apenas onde houver interação.
 - Não inicialize SDKs ou clientes de banco no escopo do módulo.
+- Use os tokens `--brand-*`; não espalhe cores da marca em componentes.
+- Respeite `prefers-reduced-motion` em toda animação da marca.
 - Estados financeiros usam uniões explícitas, nunca booleanos genéricos como `paid`.
 - Intervalos de ciclo são semifechados: início inclusivo e `end_date` exclusivo.
 - Valide dados nas fronteiras com Zod.
@@ -56,6 +59,7 @@ Pharos responde quanto dinheiro o usuário possui agora, o que ainda entra e sai
 - Tabelas públicas sem RLS e política de propriedade.
 - Contas compartilhadas, múltiplos titulares, moedas ativas ou conversão cambial na v1.
 - Rollback silencioso de recebimento que tenha iniciado um ciclo.
+- Alteração geométrica do farol, astro ou feixe aprovados.
 - Merge ou deploy automático sem revisão.
 
 ## Validação

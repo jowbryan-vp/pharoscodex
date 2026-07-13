@@ -3,7 +3,10 @@ import { Geist, Geist_Mono } from 'next/font/google'
 import type { ReactNode } from 'react'
 
 import { PRODUCT_DESCRIPTION, PRODUCT_NAME } from '@/config/product'
+import { ThemeProvider } from '@/theme/theme-provider'
+import { themeInitializationScript } from '@/theme/theme'
 
+import '@/components/brand/brand.css'
 import './globals.css'
 
 const geistSans = Geist({
@@ -23,8 +26,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="pt-BR" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body>{children}</body>
+    <html
+      lang="pt-BR"
+      className={`${geistSans.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitializationScript }} />
+      </head>
+      <body>
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
     </html>
   )
 }

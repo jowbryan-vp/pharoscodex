@@ -1,6 +1,8 @@
 import { ArrowLeft, Check, ChevronRight, Landmark } from 'lucide-react'
 import Link from 'next/link'
 
+import { PharosSessionLogo } from '@/components/brand/pharos-session-logo'
+
 const steps = [
   { label: 'Conta e saldo inicial', required: true },
   { label: 'Cartões', required: false },
@@ -12,6 +14,9 @@ const steps = [
 export default function OnboardingPage() {
   return (
     <div className="page-stack onboarding-page">
+      <div className="onboarding-brand">
+        <PharosSessionLogo orientation="horizontal" showTagline size="lg" />
+      </div>
       <header className="page-header onboarding-header">
         <Link className="icon-button" href="/dashboard" aria-label="Voltar ao painel">
           <ArrowLeft size={19} />
