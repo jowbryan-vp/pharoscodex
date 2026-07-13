@@ -6,6 +6,7 @@ import { PRODUCT_DESCRIPTION, PRODUCT_NAME } from '@/config/product'
 import { ThemeProvider } from '@/theme/theme-provider'
 import { themeInitializationScript } from '@/theme/theme'
 
+import '@/styles/tokens.css'
 import '@/components/brand/brand.css'
 import './globals.css'
 

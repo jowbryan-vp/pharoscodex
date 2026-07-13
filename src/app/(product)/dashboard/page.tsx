@@ -14,17 +14,20 @@ export default function DashboardPage() {
       </header>
 
       <section className="empty-state" aria-labelledby="empty-title">
-        <span className="empty-brand" aria-hidden="true">
-          <PharosMark variant="compact" size={118} animated />
-        </span>
-        <div className="empty-copy">
-          <h2 id="empty-title">Comece pela sua primeira conta</h2>
-          <p>Cadastre onde seu dinheiro está hoje para iniciar o Pharos.</p>
+        <div className="empty-content">
+          <p className="eyebrow">Primeiro passo</p>
+          <div className="empty-copy">
+            <h2 id="empty-title">Comece pela sua primeira conta</h2>
+            <p>Cadastre onde seu dinheiro está hoje para iniciar o Pharos.</p>
+          </div>
+          <Link className="primary-button" href="/onboarding">
+            <Plus size={17} aria-hidden="true" />
+            Criar primeira conta
+          </Link>
         </div>
-        <Link className="primary-button" href="/onboarding">
-          <Plus size={17} aria-hidden="true" />
-          Criar primeira conta
-        </Link>
+        <span className="empty-brand" aria-hidden="true">
+          <PharosMark variant="compact" size={176} animated />
+        </span>
       </section>
     </div>
   )

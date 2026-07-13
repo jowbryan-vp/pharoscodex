@@ -1,10 +1,28 @@
-import { notFound } from 'next/navigation'
 import Image from 'next/image'
+import { notFound } from 'next/navigation'
 
 import { PharosBrandPreview } from '@/components/brand/pharos-brand-preview'
 import { PharosLogo } from '@/components/brand/pharos-logo'
 import { PharosMark } from '@/components/brand/pharos-mark'
 import { ThemeSelect } from '@/components/theme/theme-select'
+
+const palette = [
+  { label: 'Primária', token: '--primary', className: 'brand-swatch-primary' },
+  { label: 'Destaque', token: '--accent', className: 'brand-swatch-accent' },
+  { label: 'Superfície', token: '--surface', className: 'brand-swatch-surface' },
+  { label: 'Texto', token: '--foreground', className: 'brand-swatch-foreground' },
+  { label: 'Sucesso', token: '--success', className: 'brand-swatch-success' },
+  { label: 'Alerta', token: '--warning', className: 'brand-swatch-warning' },
+  { label: 'Erro', token: '--error', className: 'brand-swatch-error' },
+  { label: 'Informação', token: '--information', className: 'brand-swatch-information' },
+] as const
+
+const states = [
+  { label: 'Sucesso', className: 'brand-state-success' },
+  { label: 'Alerta', className: 'brand-state-warning' },
+  { label: 'Erro', className: 'brand-state-error' },
+  { label: 'Informação', className: 'brand-state-information' },
+] as const
 
 export default function BrandDevelopmentPage() {
   if (process.env.NODE_ENV === 'production') notFound()
@@ -80,6 +98,51 @@ export default function BrandDevelopmentPage() {
             <Image src="/icon.svg" width={48} height={48} alt="Favicon do Pharos" />
           </div>
         </PharosBrandPreview>
+
+        <section className="brand-system-section" aria-labelledby="palette-title">
+          <h2 id="palette-title">Paleta semântica</h2>
+          <div className="brand-token-grid">
+            {palette.map((color) => (
+              <div className="brand-token" key={color.token}>
+                <div className={`brand-token-swatch ${color.className}`} />
+                <strong>{color.label}</strong>
+                <code>{color.token}</code>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="brand-system-section" aria-labelledby="typography-title">
+          <h2 id="typography-title">Tipografia</h2>
+          <div className="brand-type-grid">
+            <div className="brand-type-sample">
+              <div className="brand-type-display">Direção</div>
+              <span>Display · 38 px</span>
+            </div>
+            <div className="brand-type-sample">
+              <div className="brand-type-title">Clareza financeira</div>
+              <span>Título · 28 px</span>
+            </div>
+            <div className="brand-type-sample">
+              <div className="brand-type-body">
+                Informação calma, legível e orientada a decisões.
+              </div>
+              <span>Corpo · 14 px</span>
+            </div>
+          </div>
+        </section>
+
+        <section className="brand-system-section" aria-labelledby="states-title">
+          <h2 id="states-title">Estados de interface</h2>
+          <div className="brand-state-grid">
+            {states.map((state) => (
+              <div className={`brand-state ${state.className}`} key={state.label}>
+                <strong>{state.label}</strong>
+                <span>Estado semântico</span>
+              </div>
+            ))}
+          </div>
+        </section>
       </div>
     </main>
   )

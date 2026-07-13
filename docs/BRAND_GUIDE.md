@@ -41,6 +41,7 @@ O tema é aplicado antes da hidratação para evitar flash da variante incorreta
 - `PharosMark`: símbolo inline, decorativo por padrão e nomeável com `title`.
 - `PharosLogo`: símbolo e wordmark, horizontal ou vertical.
 - `PharosLightBeam`: grupo SVG exclusivo do feixe.
+- `PharosWordmark`: nome e tagline oficiais sem acoplamento ao SVG.
 - `PharosBrandPreview`: superfície de homologação do laboratório.
 
 ### Compact
@@ -65,6 +66,19 @@ Use em onboarding, splash, landing e apresentações. O feixe pode ocupar a exte
 
 Gradientes são derivados desses tokens. Componentes não devem introduzir cores literais.
 
+### Estados semânticos
+
+- Hover: `--surface-hover` e `--primary-hover`.
+- Ativo: `--primary-active`.
+- Selecionado: `--surface-selected` ou `--sidebar-selected`.
+- Desabilitado: `--disabled-opacity`.
+- Erro: `--error` e `--error-surface`.
+- Sucesso: `--success` e `--success-surface`.
+- Alerta: `--warning` e `--warning-surface`.
+- Informação: `--information` e `--information-surface`.
+
+Elevações usam `--elevation-1`, `--elevation-2` e `--elevation-focus`. Transições usam `--transition-fast` e `--transition-standard`.
+
 ## Tipografia
 
 - Família principal: Geist Sans.
@@ -77,6 +91,14 @@ Gradientes são derivados desses tokens. Componentes não devem introduzir cores
 ## Espaçamento
 
 A escala base é 4, 8, 12, 18 e 28 px, representada por `--brand-space-1` até `--brand-space-5`. Novas composições devem usar essa escala antes de criar valores intermediários.
+
+## Ícones
+
+- Use Lucide com traço padrão e tamanho entre 16 e 20 px em navegação e ações.
+- Ícones acompanham o texto sem substituí-lo quando o comando não for universal.
+- Botões somente com ícone precisam de `aria-label` e tooltip.
+- Estados decorativos usam `aria-hidden="true"`.
+- Não misture famílias de ícones nem altere o stroke individualmente sem um token semântico.
 
 ## Raios e sombras
 

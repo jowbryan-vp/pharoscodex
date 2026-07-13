@@ -11,7 +11,7 @@ export default function ErrorPage({ reset }: ErrorPageProps) {
   return (
     <main className="centered-page">
       <section className="error-state" aria-labelledby="error-title">
-        <span className="empty-icon" aria-hidden="true">
+        <span className="empty-icon error-icon" aria-hidden="true">
           <CircleAlert size={24} />
         </span>
         <h1 id="error-title">Não foi possível carregar esta página</h1>

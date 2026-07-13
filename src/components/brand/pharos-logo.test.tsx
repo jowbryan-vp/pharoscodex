@@ -4,6 +4,12 @@ import { describe, expect, it } from 'vitest'
 import { PharosLogo } from './pharos-logo'
 
 describe('PharosLogo', () => {
+  it.each(['day', 'night'] as const)('renders the %s theme mode', (mode) => {
+    const markup = renderToStaticMarkup(<PharosLogo mode={mode} />)
+
+    expect(markup).toContain(`data-mode="${mode}"`)
+  })
+
   it.each(['compact', 'full'] as const)('renders the %s variant with its beam', (variant) => {
     const markup = renderToStaticMarkup(<PharosLogo variant={variant} />)
 

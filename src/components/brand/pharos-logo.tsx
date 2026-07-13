@@ -1,6 +1,7 @@
 import { PRODUCT_NAME } from '@/config/product'
 
 import { PharosMark } from './pharos-mark'
+import { PharosWordmark } from './pharos-wordmark'
 
 export interface PharosLogoProps {
   mode?: 'day' | 'night'
@@ -31,12 +32,7 @@ export function PharosLogo({
       aria-label={PRODUCT_NAME}
     >
       <PharosMark mode={mode} variant={variant} size="100%" animated={animated} />
-      {showWordmark ? (
-        <span className="pharos-logo-copy">
-          <span className="pharos-wordmark">{PRODUCT_NAME}</span>
-          {showTagline ? <span className="pharos-tagline">Seu guia financeiro.</span> : null}
-        </span>
-      ) : null}
+      {showWordmark ? <PharosWordmark showTagline={showTagline} /> : null}
     </div>
   )
 }

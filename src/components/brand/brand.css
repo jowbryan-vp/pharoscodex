@@ -79,18 +79,18 @@
 
 .pharos-logo-horizontal {
   grid-template-columns: var(--pharos-mark-size) minmax(0, auto);
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .pharos-logo-vertical {
   justify-items: center;
-  gap: 10px;
+  gap: var(--space-3);
   text-align: center;
 }
 
 .pharos-logo-sm {
   --pharos-mark-size: 56px;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .pharos-logo-compact {
@@ -120,8 +120,9 @@
 }
 
 .pharos-wordmark {
-  font-size: 30px;
-  font-weight: 760;
+  color: inherit;
+  font-size: var(--brand-font-title);
+  font-weight: var(--font-weight-bold);
   line-height: 1;
 }
 
@@ -130,18 +131,18 @@
 }
 
 .pharos-logo-lg .pharos-wordmark {
-  font-size: clamp(38px, 6vw, 66px);
+  font-size: 52px;
 }
 
 .pharos-tagline {
-  margin-top: 7px;
+  margin-top: var(--space-2);
   color: var(--brand-tagline);
-  font-size: 14px;
-  font-weight: 570;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
 }
 
 .pharos-logo-lg .pharos-tagline {
-  font-size: 17px;
+  font-size: var(--font-size-lg);
 }
 
 .pharos-logo-intro .pharos-logo-copy {
