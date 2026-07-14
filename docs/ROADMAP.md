@@ -1,5 +1,9 @@
 # Roadmap
 
+## Progresso da fase atual
+
+As fases 1 e o núcleo da fase 2 estão implementados nesta branch: autenticação SSR, perfil, onboarding retomável, RLS individual, contas, arquivamento/restauração, caixa disponível e patrimônio. A ativação de um projeto Supabase e dos provedores por ambiente continua sendo uma etapa manual. Continuidade de saldo por movimentações permanece para fases posteriores.
+
 ## Fase 0: auditoria e fundação
 
 Arquitetura, experiência vazia, validação automatizada, núcleo financeiro mínimo, documentação e base Supabase sem credenciais. Esta branch cobre esta fase.
